@@ -279,7 +279,7 @@ p { margin: 0; }
   padding: 4vh 3vw 8vh 3vw;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.4vw;
+  gap: 0.2vw;
 }
 
 .feed .box {
@@ -332,13 +332,16 @@ p { margin: 0; }
   margin-left: 21.9vw;
   height: 100vh;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: calc((78.1vw - 2.32vw) / 3);
   grid-template-rows: minmax(0, 1fr);
   gap: 1.16vw;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .photo-col {
-  --speed: 40s;        /* bigger number = slower scroll */
+  --speed: 25s;        /* bigger number = slower scroll */
   --space: 1.16vw;     /* space between stacked images */
   overflow: hidden;
   min-height: 0;
@@ -369,6 +372,9 @@ p { margin: 0; }
     grid-template-rows: none;
     padding: 0 24px;
     gap: 8px;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    overflow: visible;
   }
 
   /* each column becomes a horizontal strip, stacked on top of each other */
